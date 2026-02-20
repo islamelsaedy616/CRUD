@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!----- Files CSS ----->
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <link rel="stylesheet" href="css/all.min.css" />
+    <link rel="stylesheet" href="css/index.css" />
+    <!-- WebSite Title -->
+    <title>CRUD</title>
+  </head>
+  <body>
+    <section>
+      <div class="d-flex">
+        <!-- Sidebar -->
+        <div class="sidebar d-none d-md-flex flex-column align-items-center">
+          <i class="fa-solid fa-house"></i>
+          <i class="fa-solid fa-box"></i>
+          <i class="fa-solid fa-users"></i>
+          <i class="fa-solid fa-gear"></i>
+        </div>
+
+        <!-- Content -->
+        <div class="content-area p-4 w-100">
+          <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold">Products</h2>
+            <button
+              class="btn btn-primary d-flex align-items-center gap-2"
+              data-bs-toggle="modal"
+              data-bs-target="#productModal"
+            >
+              <i class="fa-solid fa-plus"></i>
+              Add Product
+            </button>
+          </div>
+
+          <!-- Search -->
+          <input
+            type="text"
+            class="form-control mb-4"
+            placeholder="Search products…"
+          />
+
+          <!-- Tabs -->
+          <div
+            class="nav nav-tabs mb-3 d-flex justify-content-between align-items-center"
+          >
+            <div class="d-flex">
+              <a class="nav-link active" href="#">All products</a>
+            </div>
+
+            <!-- Filter Dropdown -->
+            <div class="dropdown">
+              <a
+                class="nav-link dropdown-toggle"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+              >
+                <i class="fa-solid fa-filter me-1"></i>
+                Filter
+              </a>
+
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="#">Newest</a></li>
+                <li>
+                  <a class="dropdown-item" href="#">Price: Low to High</a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="#">Price: High to Low</a>
+                </li>
+                <li><a class="dropdown-item" href="#">Top Rated</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Table -->
+          <div class="card-modern">
+            <div class="table-responsive">
+              <table class="table align-middle">
+                <thead>
+                  <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Description</th>
+                    <th class="text-end">Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody>
+                  <tr>
+                    <td><img src="images/1.jpg" class="prod-img" /></td>
+                    <td class="text-wrap small">iPhone 15 Pro</td>
+                    <td class="text-wrap small">Mobiles</td>
+                    <td class="text-wrap small">$999</td>
+                    <td class="text-wrap small">
+                      Latest Apple smartphone with A17 chip
+                    </td>
+                    <td class="text-end">
+                      <button class="btn btn-sm btn-outline-primary mb-1">
+                        <i class="fa-solid fa-pencil"></i>
+                      </button>
+                      <button class="btn btn-sm btn-outline-danger mb-1">
+                        <i class="fa-solid fa-trash"></i>
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal -->
+    <div
+      class="modal fade"
+      id="productModal"
+      tabindex="-1"
+      aria-labelledby="productModalLabel"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content border-0 shadow-lg rounded-4">
+          <!-- Header -->
+          <div class="modal-header">
+            <h1 class="modal-title fs-4 fw-bold" id="productModalLabel">
+              Add Product
+            </h1>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+
+          <!-- Body -->
+          <div class="modal-body pt-3 mb-2">
+            <form class="row g-4">
+              <!-- Name -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Product Name</label>
+                <input
+                  type="text"
+                  class="form-control rounded-3"
+                  placeholder="Enter product name"
+                />
+              </div>
+
+              <!-- Price -->
+              <div class="col-md-6">
+                <label class="form-label fw-semibold">Price</label>
+                <input
+                  type="number"
+                  class="form-control rounded-3"
+                  placeholder="Enter product price"
+                />
+              </div>
+
+              <!-- Category -->
+              <div class="col-md-12">
+                <label class="form-label fw-semibold">Category</label>
+                <select class="form-select rounded-3">
+                  <option selected disabled>Select Category</option>
+                  <option>Mobiles</option>
+                  <option>Laptops</option>
+                  <option>Accessories</option>
+                  <option>Other</option>
+                </select>
+              </div>
+
+              <!-- Description -->
+              <div class="col-md-12">
+                <label class="form-label fw-semibold">Description</label>
+                <textarea
+                  class="form-control rounded-3"
+                  rows="3"
+                  placeholder="Enter product description"
+                ></textarea>
+              </div>
+
+              <!-- Image -->
+              <div class="col-md-12">
+                <label class="form-label fw-semibold">Product Image</label>
+                <input type="file" class="form-control rounded-3" />
+              </div>
+            </form>
+          </div>
+
+          <!-- Footer -->
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-light px-4 rounded-3"
+              data-bs-dismiss="modal"
+            >
+              Cancel
+            </button>
+            <button type="button" class="btn btn-primary px-4 rounded-3">
+              Save Product
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!----- Bootstrap JS ----->
+    <script src="js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
